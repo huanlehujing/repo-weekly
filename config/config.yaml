@@ -1,0 +1,33 @@
+repositories:
+  - name: daily-briefing
+    local_path: C:/Users/wrh/Desktop/代码/项目/daily-briefing
+    github: huanlehujing/daily-briefing
+  - name: meeting-minutes
+    local_path: C:/Users/wrh/Desktop/代码/项目/meeting-minutes
+    github: huanlehujing/meeting-minutes
+  - name: club-management
+    local_path: C:/Users/wrh/Desktop/社团管理
+    github: huanlehujing/club-management
+  - name: personal-website
+    local_path: C:/Users/wrh/Desktop/个人网站
+    github: huanlehujing/personal-website
+  - name: repo-weekly
+    local_path: C:/Users/wrh/Desktop/代码/项目/repo-weekly
+    github: huanlehujing/repo-weekly
+
+llm:
+  base_url: https://api.teamorouter.ai/v1
+  model: deepseek-v4-flash
+  timeout_seconds: 120
+  max_commits_per_repo: 120
+  max_files_per_commit: 30
+
+collect:
+  github_enabled: true
+  github_timeout_seconds: 60
+
+render:
+  title: 开发周报
+
+ima:
+  knowledge_base_name: 王若涵的知识库

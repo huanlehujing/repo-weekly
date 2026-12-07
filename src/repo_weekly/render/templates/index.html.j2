@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开发周报 · 历史</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px 20px 60px;
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    background: #f6f7f9; color: #23262b; line-height: 1.6;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .kicker { font-size: 13px; color: #6b7280; letter-spacing: .08em; }
+  h1 { margin: 6px 0 22px; font-size: 26px; }
+  .list { border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; background: #fff; }
+  a.row {
+    display: flex; align-items: baseline; gap: 14px; padding: 16px 20px;
+    border-bottom: 1px solid #f0f1f3; text-decoration: none; color: inherit;
+  }
+  a.row:last-child { border-bottom: none; }
+  a.row:hover { background: #f9fafb; }
+  .week { font-weight: 600; min-width: 96px; }
+  .range { color: #6b7280; font-size: 13px; min-width: 170px; }
+  .stats { color: #6b7280; font-size: 13px; margin-left: auto; text-align: right; }
+  .empty { color: #9ca3af; padding: 30px; text-align: center; }
+  footer { margin-top: 18px; font-size: 12px; color: #9ca3af; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">REPO WEEKLY</div>
+  <h1>开发周报 · 历史</h1>
+  <div class="list">
+    {% if weeks %}
+    {% for week in weeks %}
+    <a class="row" href="{{ week.file }}">
+      <span class="week">{{ week.week_key }}</span>
+      <span class="range">{{ week.start_date }} ~ {{ week.end_date }}</span>
+      <span class="stats">{{ week.commits }} 条提交{% if week.pass_rate is not none %} · 校验 {{ (week.pass_rate * 100) | round(0) | int }}%{% endif %}<br>{{ week.updated_at }} 更新</span>
+    </a>
+    {% endfor %}
+    {% else %}
+    <div class="empty">还没有周报，运行 weekly run 生成第一期。</div>
+    {% endif %}
+  </div>
+  <footer>本页生成于 {{ generated_at }}</footer>
+</div>
+</body>
+</html>
