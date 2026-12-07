@@ -7,7 +7,7 @@ from repo_weekly.collect import collect_all
 from repo_weekly.ima import archive_to_ima, report_to_markdown
 from repo_weekly.mail import send_email
 from repo_weekly.paths import RUNS_DIR
-from repo_weekly.render import render_index, render_report
+from repo_weekly.render import build_items, render_index, render_report
 from repo_weekly.store import db
 from repo_weekly.summarize import LLMClient, summarize
 from repo_weekly.verify import known_files_of, verify_report
@@ -128,7 +128,14 @@ def run_weekly(
             knowledge_base_name = ima_cfg.get("knowledge_base_name", "")
             if not knowledge_base_name:
                 raise KeyError("config.yaml 缺少 ima.knowledge_base_name")
-            markdown = report_to_markdown(key, str(start), str(end), report)
+            markdown = report_to_markdown(
+                key,
+                str(start),
+                str(end),
+                build_items(report, collect_result),
+                report.get("risks") or [],
+                report.get("next_week") or [],
+            )
             media_id = archive_to_ima(
                 settings.secrets, knowledge_base_name, f"开发周报 {key}", markdown
             )

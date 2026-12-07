@@ -59,6 +59,7 @@ def collect_all(settings, since: datetime, until: datetime) -> dict:
             results.append(
                 {
                     "repo": name,
+                    "title": repo.get("title") or name,
                     "commits": merged,
                     "pulls": pulls,
                     "issues": issues,

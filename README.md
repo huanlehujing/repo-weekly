@@ -73,7 +73,7 @@ uv run weekly send-test
 
 ## 配置
 
-`config/config.yaml` 的 `repositories` 列出纳入周报的仓库，每项可带 `local_path`（本机路径）与 `github`（`owner/repo`），两者都可选但要至少有一个。`llm` 小节控制模型与每次归纳的提交条数上限；`ima.knowledge_base_name` 指定存档目标知识库。
+`config/config.yaml` 的 `repositories` 列出纳入周报的仓库，每项可带 `local_path`（本机路径）与 `github`（`owner/repo`），两者都可选但要至少有一个；`title` 为页面、邮件与 ima 笔记中展示的中文名，不填时用 `name`。`llm` 小节控制模型与每次归纳的提交条数上限；`ima.knowledge_base_name` 指定存档目标知识库。
 
 `config/secrets.yaml` 存 LLM 密钥、邮箱授权码、ima 凭证与 GitHub 令牌，已被 gitignore。通常无需手工填写：`weekly init` 会从 TeamoRouter 会话、每日简报配置与本机 git 凭据自动聚合。GitHub 令牌留空时自动从本机 git 登录凭据读取。
 

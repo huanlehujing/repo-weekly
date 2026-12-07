@@ -14,6 +14,38 @@ def _env() -> Environment:
     )
 
 
+def build_items(report: dict, collect_result: dict) -> list[dict]:
+    """把 LLM 归纳结果与采集结果按仓库对齐，展示名优先用配置里的中文标题。"""
+    collect_repos = collect_result["repositories"]
+    report_repos = report.get("repositories") or []
+    used: set[int] = set()
+    items = []
+    for index, report_repo in enumerate(report_repos):
+        name = str(report_repo.get("name") or "")
+        matched_index = None
+        for candidate_index, candidate in enumerate(collect_repos):
+            if candidate_index in used:
+                continue
+            if name == (candidate.get("title") or "") or name == candidate.get("repo"):
+                matched_index = candidate_index
+                break
+        if matched_index is None and index < len(collect_repos) and index not in used:
+            matched_index = index
+        matched = None
+        if matched_index is not None:
+            used.add(matched_index)
+            matched = collect_repos[matched_index]
+        items.append(
+            {
+                "name": (matched or {}).get("title") or name,
+                "summary": report_repo.get("summary") or "",
+                "highlights": report_repo.get("highlights") or [],
+                "collect": matched,
+            }
+        )
+    return items
+
+
 def render_report(
     *,
     week_key: str,
@@ -35,8 +67,8 @@ def render_report(
         end_date=end_date,
         range_is_week=start.weekday() == 0 and end.weekday() == 6,
         report=report,
+        items=build_items(report, collect_result),
         verify_result=verify_result,
-        repositories=collect_result["repositories"],
         warnings=collect_result.get("warnings") or [],
         stats=stats,
         generated_at=datetime.now().strftime("%Y-%m-%d %H:%M"),

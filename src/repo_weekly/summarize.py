@@ -19,6 +19,7 @@ SYSTEM_PROMPT = """你是开发周报助手。输入是某位开发者一周内�
 
 要求：
 - 只依据输入数据归纳，不得编造输入中不存在的工作内容
+- 输出里每个仓库的 name 必须与输入中的仓库名完全一致，直接复制，不得改写
 - highlights 要具体，包含关键模块名或功能名，可从提交信息与改动文件名中提取
 - 提交信息里的技术名词保持原文（如 FunASR、Pydantic、cloudflared）
 - 仓库顺序按输入顺序；只出现在输入里的仓库才能出现在输出里
@@ -68,7 +69,7 @@ def build_user_prompt(week_label: str, collect_result: dict) -> str:
             commits.append("\n".join(lines))
         repos.append(
             {
-                "repo": item["repo"],
+                "repo": item.get("title") or item["repo"],
                 "commits": commits,
                 "pulls": item["pulls"],
                 "issues": item["issues"],

@@ -58,8 +58,8 @@
   </div>
   {% endif %}
 
-  {% for repo in report.repositories %}
-  {% set collect = (repositories | selectattr("repo", "equalto", repo.name) | list | first) %}
+  {% for repo in items %}
+  {% set collect = repo.collect %}
   <div class="card">
     <h2>{{ repo.name }}</h2>
     <div class="repo-meta">

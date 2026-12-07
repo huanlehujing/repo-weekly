@@ -97,24 +97,31 @@ class ImaClient:
         return data.get("media_id") or ""
 
 
-def report_to_markdown(week_key: str, start_date: str, end_date: str, report: dict) -> str:
+def report_to_markdown(
+    week_key: str,
+    start_date: str,
+    end_date: str,
+    items: list[dict],
+    risks: list[str],
+    next_week: list[str],
+) -> str:
     lines = [f"# 开发周报 {week_key}（{start_date} ~ {end_date}）", ""]
-    for repo in report.get("repositories") or []:
-        lines.append(f"## {repo.get('name')}")
+    for item in items:
+        lines.append(f"## {item['name']}")
         lines.append("")
-        lines.append(repo.get("summary") or "")
-        for item in repo.get("highlights") or []:
-            lines.append(f"- {item}")
+        lines.append(item.get("summary") or "")
+        for highlight in item.get("highlights") or []:
+            lines.append(f"- {highlight}")
         lines.append("")
     lines.append("## 风险与遗留")
     lines.append("")
-    for item in report.get("risks") or ["无"]:
-        lines.append(f"- {item}")
+    for risk in risks or ["无"]:
+        lines.append(f"- {risk}")
     lines.append("")
     lines.append("## 下周建议")
     lines.append("")
-    for item in report.get("next_week") or ["无"]:
-        lines.append(f"- {item}")
+    for suggestion in next_week or ["无"]:
+        lines.append(f"- {suggestion}")
     return "\n".join(lines)
 
 

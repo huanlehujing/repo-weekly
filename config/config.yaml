@@ -1,17 +1,22 @@
 repositories:
   - name: daily-briefing
+    title: 每日信息简报
     local_path: C:/Users/wrh/Desktop/代码/项目/daily-briefing
     github: huanlehujing/daily-briefing
   - name: meeting-minutes
+    title: 会议纪要
     local_path: C:/Users/wrh/Desktop/代码/项目/meeting-minutes
     github: huanlehujing/meeting-minutes
   - name: club-management
+    title: 社团管理
     local_path: C:/Users/wrh/Desktop/社团管理
     github: huanlehujing/club-management
   - name: personal-website
+    title: 个人网站
     local_path: C:/Users/wrh/Desktop/个人网站
     github: huanlehujing/personal-website
   - name: repo-weekly
+    title: 多仓库周报
     local_path: C:/Users/wrh/Desktop/代码/项目/repo-weekly
     github: huanlehujing/repo-weekly
 
